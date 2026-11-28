@@ -151,4 +151,53 @@ class PedidoTest {
             assertEquals("Índice inválido", e.getMessage());
         }
     }
+
+    // testes prototype
+
+    @Test
+    void deveClonarPedido() throws CloneNotSupportedException {
+        pedido.setEndereco(new Endereco("rua1", 100));
+        pedido.addItem(new Prato("prato1", 25.0));
+        pedido.preparar();
+
+        Pedido pedidoClone = pedido.clone();
+
+        assertEquals("pedido1", pedidoClone.getDescricao());
+        assertEquals(cliente, pedidoClone.getCliente());
+        assertEquals(25.0, pedidoClone.getValorItens());
+        assertEquals(PedidoRealizado.getInstance(), pedidoClone.getEstado());
+        assertEquals(1, pedidoClone.getEstados().size());
+    }
+
+    @Test
+    void naoDeveAlterarEnderecoDoOriginal() throws CloneNotSupportedException {
+        pedido.setEndereco(new Endereco("rua1", 100));
+
+        Pedido pedidoClone = pedido.clone();
+        pedidoClone.getEndereco().setNumero(200);
+
+        assertEquals("Endereco{rua='rua1', numero=100}", pedido.getEndereco().toString());
+        assertEquals("Endereco{rua='rua1', numero=200}", pedidoClone.getEndereco().toString());
+    }
+
+    @Test
+    void naoDeveAlterarItensDoOriginal() throws CloneNotSupportedException {
+        pedido.addItem(new Prato("prato1", 25.0));
+
+        Pedido pedidoClone = pedido.clone();
+        pedidoClone.addItem(new Prato("prato2", 8.0));
+
+        assertEquals(1, pedido.getItens().size());
+        assertEquals(2, pedidoClone.getItens().size());
+    }
+
+    @Test
+    void naoDeveNotificarClienteDoOriginalPeloClone() throws CloneNotSupportedException {
+        cliente.acompanhar(pedido);
+
+        Pedido pedidoClone = pedido.clone();
+        pedidoClone.preparar();
+
+        assertEquals(null, cliente.getUltimaNotificacao());
+    }
 }

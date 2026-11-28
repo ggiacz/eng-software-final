@@ -4,10 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Observable;
 
-public class Pedido extends Observable {
+public class Pedido extends Observable implements Cloneable {
 
     private String descricao;
     private Cliente cliente;
+    private Endereco endereco;
+    private List<ItemCardapio> itens = new ArrayList<ItemCardapio>();
     private PedidoEstado estado;
     private List<PedidoEstado> memento = new ArrayList<PedidoEstado>();
 
@@ -72,6 +74,41 @@ public class Pedido extends Observable {
 
     public void setDescricao(String descricao) {
         this.descricao = descricao;
+    }
+
+    public Endereco getEndereco() {
+        return endereco;
+    }
+
+    public void setEndereco(Endereco endereco) {
+        this.endereco = endereco;
+    }
+
+    public void addItem(ItemCardapio item) {
+        this.itens.add(item);
+    }
+
+    public List<ItemCardapio> getItens() {
+        return itens;
+    }
+
+    public double getValorItens() {
+        double total = 0;
+        for (ItemCardapio item : itens) {
+            total += item.getPreco();
+        }
+        return total;
+    }
+
+    @Override
+    public Pedido clone() throws CloneNotSupportedException {
+        Pedido pedidoClone = new Pedido(this.cliente);
+        pedidoClone.descricao = this.descricao;
+        if (this.endereco != null) {
+            pedidoClone.endereco = this.endereco.clone();
+        }
+        pedidoClone.itens = new ArrayList<ItemCardapio>(this.itens);
+        return pedidoClone;
     }
 
     @Override
