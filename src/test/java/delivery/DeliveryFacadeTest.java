@@ -1,5 +1,13 @@
 package delivery;
 
+import delivery.cardapio.Combo;
+import delivery.cardapio.Prato;
+import delivery.cliente.Cliente;
+import delivery.cliente.Endereco;
+import delivery.pagamento.PagamentoPix;
+import delivery.pedido.Pedido;
+import delivery.pedido.PedidoRealizado;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
