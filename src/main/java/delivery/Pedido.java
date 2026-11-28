@@ -10,6 +10,9 @@ public class Pedido extends Observable implements Cloneable {
     private Cliente cliente;
     private Endereco endereco;
     private List<ItemCardapio> itens = new ArrayList<ItemCardapio>();
+    private Pagamento pagamento;
+    private Entrega entrega;
+    private double distancia;
     private PedidoEstado estado;
     private List<PedidoEstado> memento = new ArrayList<PedidoEstado>();
 
@@ -100,6 +103,44 @@ public class Pedido extends Observable implements Cloneable {
         return total;
     }
 
+    public Pagamento getPagamento() {
+        return pagamento;
+    }
+
+    public void setPagamento(Pagamento pagamento) {
+        this.pagamento = pagamento;
+    }
+
+    public Entrega getEntrega() {
+        return entrega;
+    }
+
+    public void setEntrega(String tipo) {
+        this.entrega = EntregaFactory.obterEntrega(tipo);
+    }
+
+    public double getDistancia() {
+        return distancia;
+    }
+
+    public void setDistancia(double distancia) {
+        this.distancia = distancia;
+    }
+
+    public double getValorEntrega() {
+        if (entrega == null) {
+            throw new IllegalArgumentException("Pedido sem entrega");
+        }
+        return entrega.calcular(this.distancia);
+    }
+
+    public double getValorTotal() {
+        if (pagamento == null) {
+            throw new IllegalArgumentException("Pedido sem pagamento");
+        }
+        return pagamento.calcular(this.getValorItens() + this.getValorEntrega());
+    }
+
     @Override
     public Pedido clone() throws CloneNotSupportedException {
         Pedido pedidoClone = new Pedido(this.cliente);
@@ -108,6 +149,9 @@ public class Pedido extends Observable implements Cloneable {
             pedidoClone.endereco = this.endereco.clone();
         }
         pedidoClone.itens = new ArrayList<ItemCardapio>(this.itens);
+        pedidoClone.pagamento = this.pagamento;
+        pedidoClone.entrega = this.entrega;
+        pedidoClone.distancia = this.distancia;
         return pedidoClone;
     }
 

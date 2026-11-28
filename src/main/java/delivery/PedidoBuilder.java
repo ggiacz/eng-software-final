@@ -9,6 +9,9 @@ public class PedidoBuilder {
     private String descricao;
     private Endereco endereco;
     private List<ItemCardapio> itens = new ArrayList<ItemCardapio>();
+    private Pagamento pagamento;
+    private String tipoEntrega;
+    private double distancia;
 
     public Pedido build() {
         if (endereco == null) {
@@ -23,6 +26,11 @@ public class PedidoBuilder {
         for (ItemCardapio item : itens) {
             pedido.addItem(item);
         }
+        pedido.setPagamento(pagamento);
+        if (tipoEntrega != null) {
+            pedido.setEntrega(tipoEntrega);
+        }
+        pedido.setDistancia(distancia);
         return pedido;
     }
 
@@ -38,6 +46,21 @@ public class PedidoBuilder {
 
     public PedidoBuilder setEndereco(Endereco endereco) {
         this.endereco = endereco;
+        return this;
+    }
+
+    public PedidoBuilder setPagamento(Pagamento pagamento) {
+        this.pagamento = pagamento;
+        return this;
+    }
+
+    public PedidoBuilder setEntrega(String tipoEntrega) {
+        this.tipoEntrega = tipoEntrega;
+        return this;
+    }
+
+    public PedidoBuilder setDistancia(double distancia) {
+        this.distancia = distancia;
         return this;
     }
 
