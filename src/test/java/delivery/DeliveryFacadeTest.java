@@ -20,7 +20,7 @@ class DeliveryFacadeTest {
         combo.addItem(new Prato("prato2", 20.0));
     }
 
-    // testes facade
+    // testes fluxo do delivery
 
     @Test
     void deveRealizarPedido() {

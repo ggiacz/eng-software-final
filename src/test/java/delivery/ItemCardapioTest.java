@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ItemCardapioTest {
 
-    // testes composite
+    // testes pratos e combos
 
     @Test
     void deveRetornarPrecoDoPrato() {

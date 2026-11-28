@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class EntregaFactoryTest {
 
-    // testes factory
+    // testes tipos de entrega
 
     @Test
     void deveRetornarEntregaMoto() {

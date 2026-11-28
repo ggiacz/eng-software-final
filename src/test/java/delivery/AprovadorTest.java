@@ -28,7 +28,7 @@ class AprovadorTest {
                 .build();
     }
 
-    // testes chain
+    // testes aprovacao de reembolso
 
     @Test
     void deveRetornarAtendenteParaReembolsoPequeno() {

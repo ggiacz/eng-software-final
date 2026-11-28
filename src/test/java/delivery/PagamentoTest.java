@@ -21,7 +21,7 @@ class PagamentoTest {
                 .build();
     }
 
-    // testes strategy
+    // testes formas de pagamento
 
     @Test
     void deveCalcularPagamentoPix() {

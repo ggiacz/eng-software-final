@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class PedidoBuilderTest {
 
-    // testes builder
+    // testes montagem do pedido
 
     @Test
     void deveRetornarExcecaoParaPedidoSemEndereco() {

@@ -17,7 +17,7 @@ class PedidoTest {
         pedido.setDescricao("pedido1");
     }
 
-    // testes state
+    // testes estados do pedido
 
     @Test
     void deveIniciarPedidoComoRealizado() {
@@ -77,7 +77,7 @@ class PedidoTest {
         }
     }
 
-    // testes observer
+    // testes notificacao do cliente
 
     @Test
     void deveNotificarClienteAoPrepararPedido() {
@@ -122,7 +122,7 @@ class PedidoTest {
         assertEquals(null, cliente.getUltimaNotificacao());
     }
 
-    // testes memento
+    // testes historico do pedido
 
     // realizado, em preparo, saiu e entregue = 4
     @Test
@@ -152,7 +152,7 @@ class PedidoTest {
         }
     }
 
-    // testes prototype
+    // testes repetir pedido
 
     @Test
     void deveClonarPedido() throws CloneNotSupportedException {
