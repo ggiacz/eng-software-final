@@ -3,7 +3,7 @@ package delivery.reembolso;
 import delivery.cardapio.Prato;
 import delivery.cliente.Cliente;
 import delivery.cliente.Endereco;
-import delivery.pagamento.PagamentoDinheiro;
+import delivery.pagamento.PagamentoPix;
 import delivery.pedido.Pedido;
 import delivery.pedido.PedidoBuilder;
 
@@ -31,7 +31,7 @@ class AprovadorTest {
                 .setEndereco(new Endereco("rua1", 100))
                 .addItem(new Prato("prato1", valor))
                 .setEntrega("Retirada")
-                .setPagamento(new PagamentoDinheiro())
+                .setPagamento(new PagamentoPix())
                 .build();
     }
 

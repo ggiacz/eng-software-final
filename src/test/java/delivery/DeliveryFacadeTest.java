@@ -71,7 +71,7 @@ class DeliveryFacadeTest {
         Pedido novoPedido = DeliveryFacade.repetirPedido(pedido);
 
         assertEquals(PedidoRealizado.getInstance(), novoPedido.getEstado());
-        assertEquals(57.0, novoPedido.getValorTotal(), 0.01);
+        assertEquals(60.0, novoPedido.getValorTotal(), 0.01);
     }
 
     @Test

@@ -32,7 +32,7 @@ class PagamentoTest {
     @Test
     void deveCalcularPagamentoPix() {
         pedido.setPagamento(new PagamentoPix());
-        assertEquals(57.0, pedido.getValorTotal(), 0.01);
+        assertEquals(60.0, pedido.getValorTotal(), 0.01);
     }
 
     @Test
@@ -44,13 +44,13 @@ class PagamentoTest {
     @Test
     void deveCalcularPagamentoDinheiro() {
         pedido.setPagamento(new PagamentoDinheiro());
-        assertEquals(60.0, pedido.getValorTotal(), 0.01);
+        assertEquals(57.0, pedido.getValorTotal(), 0.01);
     }
 
     @Test
     void deveAlterarEstrategiaDePagamento() {
         pedido.setPagamento(new PagamentoPix());
-        assertEquals(57.0, pedido.getValorTotal(), 0.01);
+        assertEquals(60.0, pedido.getValorTotal(), 0.01);
 
         pedido.setPagamento(new PagamentoCartao());
         assertEquals(63.0, pedido.getValorTotal(), 0.01);
