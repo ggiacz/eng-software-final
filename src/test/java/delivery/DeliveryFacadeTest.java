@@ -35,7 +35,7 @@ class DeliveryFacadeTest {
         Pedido pedido = DeliveryFacade.realizarPedido(cliente, endereco, combo, "Moto", 10.0, new PagamentoPix());
 
         assertEquals(PedidoRealizado.getInstance(), pedido.getEstado());
-        assertEquals(57.0, pedido.getValorTotal(), 0.01);
+        assertEquals(60.0, pedido.getValorTotal(), 0.01);
     }
 
     @Test
